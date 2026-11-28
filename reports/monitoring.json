@@ -1,0 +1,177 @@
+{
+  "reference_seasons": [
+    2023
+  ],
+  "drift": {
+    "2024": {
+      "rain_15m": {
+        "psi": 0.0059,
+        "status": "stable"
+      },
+      "rain_1h": {
+        "psi": 0.009,
+        "status": "stable"
+      },
+      "rain_3h": {
+        "psi": 0.0166,
+        "status": "stable"
+      },
+      "rain_6h": {
+        "psi": 0.02,
+        "status": "stable"
+      },
+      "rain_24h": {
+        "psi": 0.0577,
+        "status": "stable"
+      }
+    },
+    "2025": {
+      "rain_15m": {
+        "psi": 0.002,
+        "status": "stable"
+      },
+      "rain_1h": {
+        "psi": 0.0033,
+        "status": "stable"
+      },
+      "rain_3h": {
+        "psi": 0.0053,
+        "status": "stable"
+      },
+      "rain_6h": {
+        "psi": 0.0047,
+        "status": "stable"
+      },
+      "rain_24h": {
+        "psi": 0.0466,
+        "status": "stable"
+      }
+    }
+  },
+  "gauge_alerts": {
+    "2024": {
+      "stale_episodes": 48,
+      "stuck_episodes": 3,
+      "stale_hours": 1032.75,
+      "per_gauge": {
+        "G00": {
+          "stale": 5,
+          "stuck": 0
+        },
+        "G01": {
+          "stale": 2,
+          "stuck": 0
+        },
+        "G02": {
+          "stale": 5,
+          "stuck": 0
+        },
+        "G03": {
+          "stale": 4,
+          "stuck": 0
+        },
+        "G04": {
+          "stale": 4,
+          "stuck": 1
+        },
+        "G05": {
+          "stale": 3,
+          "stuck": 1
+        },
+        "G06": {
+          "stale": 6,
+          "stuck": 1
+        },
+        "G07": {
+          "stale": 4,
+          "stuck": 0
+        },
+        "G08": {
+          "stale": 1,
+          "stuck": 0
+        },
+        "G09": {
+          "stale": 3,
+          "stuck": 0
+        },
+        "G10": {
+          "stale": 6,
+          "stuck": 0
+        },
+        "G11": {
+          "stale": 5,
+          "stuck": 0
+        }
+      }
+    },
+    "2025": {
+      "stale_episodes": 42,
+      "stuck_episodes": 1,
+      "stale_hours": 857.5,
+      "per_gauge": {
+        "G00": {
+          "stale": 5,
+          "stuck": 0
+        },
+        "G01": {
+          "stale": 2,
+          "stuck": 0
+        },
+        "G02": {
+          "stale": 4,
+          "stuck": 0
+        },
+        "G03": {
+          "stale": 6,
+          "stuck": 0
+        },
+        "G04": {
+          "stale": 1,
+          "stuck": 1
+        },
+        "G05": {
+          "stale": 4,
+          "stuck": 0
+        },
+        "G06": {
+          "stale": 5,
+          "stuck": 0
+        },
+        "G07": {
+          "stale": 2,
+          "stuck": 0
+        },
+        "G08": {
+          "stale": 3,
+          "stuck": 0
+        },
+        "G09": {
+          "stale": 2,
+          "stuck": 0
+        },
+        "G10": {
+          "stale": 5,
+          "stuck": 0
+        },
+        "G11": {
+          "stale": 3,
+          "stuck": 0
+        }
+      }
+    }
+  },
+  "injected_faults": {
+    "2023": {
+      "missing": 39,
+      "stuck": 15
+    },
+    "2024": {
+      "missing": 48,
+      "stuck": 13
+    },
+    "2025": {
+      "missing": 43,
+      "stuck": 10
+    }
+  }
+}
