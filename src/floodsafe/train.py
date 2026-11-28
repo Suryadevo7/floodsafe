@@ -93,7 +93,6 @@ def train(data_dir: Path = DATA_DIR, model_dir: Path = MODEL_DIR, split_cfg=DEFA
         "best_iteration": booster.best_iteration, "split": split, "neg_frac": neg_frac,
         "params": PARAMS, "valid_metrics": {"lightgbm": val_model, "baseline": val_base},
         "feature_importance_gain": dict(sorted(imp.items(), key=lambda kv: -kv[1])),
-        "train_seconds": round(time.time() - t0, 1),
     }
     (model_dir / "model_meta.json").write_text(json.dumps(meta, indent=2))
     if verbose:
@@ -101,7 +100,7 @@ def train(data_dir: Path = DATA_DIR, model_dir: Path = MODEL_DIR, split_cfg=DEFA
         print(f"valid lightgbm: P={val_model['precision']:.3f} R={val_model['recall']:.3f} PR-AUC={val_model['pr_auc']:.3f}")
         print(f"valid baseline: P={val_base['precision']:.3f} R={val_base['recall']:.3f} PR-AUC={val_base['pr_auc']:.3f}")
         print("top features:", list(meta["feature_importance_gain"])[:8])
-        print(f"done in {meta['train_seconds']}s")
+        print(f"done in {time.time() - t0:.1f}s")
     return meta
 
 

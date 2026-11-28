@@ -35,7 +35,7 @@ test:
 all: generate train evaluate test
 
 clean:
-	rm -rf data/* models/*.txt models/*.json logs reports/*.json
+	rm -rf data/* models/*.txt models/*.json logs reports/*.json reports/*.npy
 
 docker:
 	docker compose up --build
