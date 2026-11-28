@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    image: floodsafe:latest
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  dashboard:
+    image: floodsafe:latest
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      FLOODSAFE_API: http://api:8000
+    ports: ["8501:8501"]
+    command: ["python", "-m", "streamlit", "run", "dashboard/app.py",
+              "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
+
+  # optional: docker compose --profile demo up  -> replays a test-season storm into the API
+  simulator:
+    image: floodsafe:latest
+    profiles: ["demo"]
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python", "-m", "floodsafe.simulate", "--api", "http://api:8000", "--delay", "2", "--steps", "40"]

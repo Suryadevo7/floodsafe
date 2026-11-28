@@ -1,7 +1,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: setup generate train evaluate serve simulate dashboard test monitor all clean
+.PHONY: setup generate train evaluate serve simulate dashboard test monitor all clean docker docker-demo
 
 setup:
 	$(PY) -m pip install -r requirements.txt
@@ -36,3 +36,9 @@ all: generate train evaluate test
 
 clean:
 	rm -rf data/* models/*.txt models/*.json logs reports/*.json
+
+docker:
+	docker compose up --build
+
+docker-demo:
+	docker compose --profile demo up --build

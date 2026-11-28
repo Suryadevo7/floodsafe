@@ -1,0 +1,9 @@
+.venv
+.git
+data
+models/lgbm.txt
+logs
+reports/*.npy
+**/__pycache__
+.pytest_cache
+docs
