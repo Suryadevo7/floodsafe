@@ -175,7 +175,7 @@ Every prediction (step, segment, risk, alert, gauges reporting, model version) i
 - **No rain forecast input.** A flood caused by rain that hasn't started yet can't be predicted. Adding radar nowcasts is the obvious next step.
 - Upstream runoff is modelled one neighbour deep. Real flow follows drains and terrain much further.
 - Low precision at the deployed threshold: a citywide alert list would be long.
-- Docker in this environment: the image was built and run here with one sandbox-only change. The network blocks `deb.debian.org`, so the `apt-get install libgomp1` line was swapped for a copy of the same library. Every other line, including data generation and training, ran unchanged. The GitHub Actions workflow is set up to build the unmodified Dockerfile, but it hasn't run yet because the repo hasn't been pushed.
+- Docker in this environment: the image was built and run here with one sandbox-only change. The network blocks `deb.debian.org`, so the `apt-get install libgomp1` line was swapped for a copy of the same library. Every other line, including data generation and training, ran unchanged. The GitHub Actions workflow builds the unmodified Dockerfile, apt line included, and it passes there: the image builds, trains the model and serves a healthy API.
 
 ## Using real data later
 | Synthetic piece | Real replacement |
