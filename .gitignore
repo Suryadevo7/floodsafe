@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+models/*.txt
+models/*.pkl
+models/*.joblib
+logs/
+*.duckdb
+*.duckdb.wal
+.DS_Store
+.ipynb_checkpoints/
