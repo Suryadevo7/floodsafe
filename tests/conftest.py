@@ -23,3 +23,15 @@ def small_data(tmp_path_factory, small_cfg):
     out = tmp_path_factory.mktemp("data")
     generate(small_cfg, out, verbose=False)
     return out
+
+
+@pytest.fixture(scope="session")
+def small_model(tmp_path_factory, small_data):
+    """Train + evaluate on the small world once per test session."""
+    from floodsafe.evaluate import evaluate
+    from floodsafe.train import train
+    models = tmp_path_factory.mktemp("models")
+    reports = tmp_path_factory.mktemp("reports")
+    meta = train(small_data, models, neg_frac=0.3, rounds=300, verbose=False)
+    results = evaluate(small_data, models, reports, verbose=False)
+    return {"models": models, "reports": reports, "meta": meta, "results": results, "data": small_data}

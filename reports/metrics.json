@@ -1,0 +1,87 @@
+{
+  "test_seasons": [
+    2025
+  ],
+  "threshold": 0.019944990053772926,
+  "baseline_rule": "rain_1h > 3.5 mm AND elevation in lowest 20%",
+  "2025": {
+    "lightgbm": {
+      "precision": 0.21338435146545326,
+      "recall": 0.9033582281740922,
+      "f1": 0.34522281710101566,
+      "f2": 0.5485883905838489,
+      "alert_rate": 0.03456024523549389,
+      "tp": 175387,
+      "fp": 646543,
+      "fn": 18763,
+      "positives": 194150,
+      "rows": 23782528,
+      "pr_auc": 0.7284183788140293,
+      "events": 7066,
+      "events_detected": 7025,
+      "event_recall": 0.9941975658080952,
+      "mean_lead_min": 88.55017793594305,
+      "median_lead_min": 90.0,
+      "underpass_recall": 0.9138120199926856
+    },
+    "baseline": {
+      "precision": 0.21883175482894726,
+      "recall": 0.24729848055627093,
+      "f1": 0.23219588157347495,
+      "f2": 0.241027664491981,
+      "alert_rate": 0.009225512107039252,
+      "tp": 48013,
+      "fp": 171393,
+      "fn": 146137,
+      "positives": 194150,
+      "rows": 23782528,
+      "pr_auc": 0.18278099300429984,
+      "events": 7066,
+      "events_detected": 3518,
+      "event_recall": 0.4978771582224738,
+      "mean_lead_min": 66.09721432632178,
+      "median_lead_min": 60.0,
+      "underpass_recall": 0.21281848104352066
+    },
+    "lightgbm_tradeoff": [
+      {
+        "valid_recall_target": 0.7,
+        "threshold": 0.22993940114974976,
+        "precision": 0.6218695465467935,
+        "recall": 0.7011382951326294,
+        "alert_rate": 0.009204151888310612,
+        "event_recall": 0.8973959807529012,
+        "mean_lead_min": 51.242706197760604
+      },
+      {
+        "valid_recall_target": 0.8,
+        "threshold": 0.09823063015937805,
+        "precision": 0.4623894866904188,
+        "recall": 0.7941334020087562,
+        "alert_rate": 0.014020544830221582,
+        "event_recall": 0.9586753467308237,
+        "mean_lead_min": 63.79317980513729
+      },
+      {
+        "valid_recall_target": 0.9,
+        "threshold": 0.019944990053772926,
+        "precision": 0.21338435146545326,
+        "recall": 0.9033582281740922,
+        "alert_rate": 0.03456024523549389,
+        "event_recall": 0.9941975658080952,
+        "mean_lead_min": 88.55017793594305
+      },
+      {
+        "valid_recall_target": 0.95,
+        "threshold": 0.004597977269440889,
+        "precision": 0.08920435558474601,
+        "recall": 0.9542003605459696,
+        "alert_rate": 0.08732385388130312,
+        "event_recall": 0.9981602037928107,
+        "mean_lead_min": 104.1322841344109
+      }
+    ],
+    "rows": 23782528,
+    "positive_rate": 0.008163556035758688
+  }
+}

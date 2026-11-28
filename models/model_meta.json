@@ -1,0 +1,120 @@
+{
+  "features": [
+    "elevation",
+    "elev_pct",
+    "rel_elev_neighbors",
+    "slope",
+    "drain_capacity_mmhr",
+    "is_underpass",
+    "near_water",
+    "road_type_code",
+    "length_m",
+    "n_upstream",
+    "rain_15m",
+    "rain_1h",
+    "rain_3h",
+    "rain_6h",
+    "peak_15m_1h",
+    "rain_trend_1h",
+    "soil_saturation",
+    "rain1h_over_drain",
+    "rain3h_over_drain",
+    "upstream_rain_1h",
+    "upstream_rain_3h",
+    "gauges_available",
+    "nearest_gauge_km"
+  ],
+  "threshold": 0.019944990053772926,
+  "target_recall": 0.9,
+  "thresholds_by_valid_recall": {
+    "0.7": 0.22993940114974976,
+    "0.8": 0.09823063015937805,
+    "0.9": 0.019944990053772926,
+    "0.95": 0.004597977269440889
+  },
+  "baseline_rain_1h_mm": 3.5,
+  "baseline_elev_pct": 0.2,
+  "best_iteration": 121,
+  "split": {
+    "train": [
+      2023
+    ],
+    "valid": [
+      2024
+    ],
+    "test": [
+      2025
+    ]
+  },
+  "neg_frac": 0.1,
+  "params": {
+    "objective": "binary",
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_child_samples": 200,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "metric": "average_precision",
+    "verbose": -1,
+    "seed": 42,
+    "num_threads": 0,
+    "deterministic": true,
+    "force_row_wise": true
+  },
+  "valid_metrics": {
+    "lightgbm": {
+      "precision": 0.18185215809015046,
+      "recall": 0.9000035707909302,
+      "f1": 0.302568239494275,
+      "f2": 0.5028461483827668,
+      "alert_rate": 0.029138912398210988,
+      "tp": 126023,
+      "fp": 566974,
+      "fn": 14002,
+      "positives": 140025,
+      "rows": 23782528,
+      "pr_auc": 0.6963403126422347
+    },
+    "baseline": {
+      "precision": 0.2360215753944998,
+      "recall": 0.3106231030173183,
+      "f1": 0.268231840621136,
+      "f2": 0.29215431820135845,
+      "alert_rate": 0.007748713677536719,
+      "tp": 43495,
+      "fp": 140789,
+      "fn": 96530,
+      "positives": 140025,
+      "rows": 23782528,
+      "pr_auc": 0.20923309278864907
+    }
+  },
+  "feature_importance_gain": {
+    "soil_saturation": 8238930.0,
+    "upstream_rain_3h": 3705443.2,
+    "rain_6h": 3381360.9,
+    "elevation": 2959644.1,
+    "rain_15m": 1708898.7,
+    "rel_elev_neighbors": 1021464.2,
+    "drain_capacity_mmhr": 1004091.0,
+    "upstream_rain_1h": 840035.3,
+    "peak_15m_1h": 429354.1,
+    "rain_3h": 340038.0,
+    "n_upstream": 332183.2,
+    "rain_trend_1h": 322145.7,
+    "rain3h_over_drain": 301354.8,
+    "near_water": 277374.8,
+    "gauges_available": 273644.8,
+    "rain1h_over_drain": 263217.3,
+    "rain_1h": 161722.3,
+    "elev_pct": 67849.1,
+    "nearest_gauge_km": 41105.4,
+    "slope": 10927.1,
+    "length_m": 5654.7,
+    "is_underpass": 5083.3,
+    "road_type_code": 2895.3
+  },
+  "train_seconds": 83.4
+}

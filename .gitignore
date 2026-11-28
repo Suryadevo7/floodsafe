@@ -11,3 +11,4 @@ logs/
 *.duckdb.wal
 .DS_Store
 .ipynb_checkpoints/
+reports/*.npy
